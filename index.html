@@ -1,285 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASLI BALTENA | Authentic Spices</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
+<title>ASLI BALTENA | Authentic Ethiopian Spices</title>
+<meta name="description" content="ASLI BALTENA - authentic Ethiopian spices and seasonings.">
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:18px;background:#f5f1e8;
- color:#29251d;font-family:Arial,sans-serif
-}
-.container{max-width:650px;margin:auto}
-.card{
- background:white;padding:22px;margin:15px 0;
- border-radius:14px;box-shadow:0 3px 12px #0001
-}
-header{text-align:center;padding:25px 10px}
-.brand{color:#946019;font-size:34px;font-weight:bold}
-.subtitle{color:#665b4b}
-h2{color:#805018}
-button{
- width:100%;padding:14px;margin-top:12px;
- border:0;border-radius:8px;background:#946019;
- color:white;font-weight:bold;font-size:16px
-}
-.secondary{background:#475569}
-input{
- width:100%;padding:13px;margin-top:7px;
- border:1px solid #bbb;border-radius:8px;font-size:16px
-}
-label{display:block;margin-top:14px}
-.hidden{display:none!important}
-.contact{
- display:block;text-decoration:none;text-align:center;
- background:#167c4b;color:white;padding:14px;
- border-radius:8px;margin-top:10px;font-weight:bold
-}
-#qrcode{
- display:flex;justify-content:center;background:white;
- padding:15px;margin-top:15px
-}
-#qrcode img{max-width:100%}
-.message{padding:12px;border-radius:8px;margin-top:12px}
-.success{background:#dcfce7;color:#166534}
-.error{background:#fee2e2;color:#991b1b}
-.center{text-align:center}
-small{color:#777}
+body{margin:0;background:#f5f1e8;color:#29251d;font-family:Arial,sans-serif;line-height:1.6}
+.wrap{max-width:850px;margin:auto;padding:18px}
+header{text-align:center;padding:35px 12px 25px}
+.brand{font-size:clamp(28px,7vw,44px);font-weight:800;letter-spacing:2px;color:#946019}
+.subtitle{color:#665b4b;font-size:18px}
+.card{background:#fff;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #0001}
+h2{color:#805018;margin-top:0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.product{background:#faf7ef;border:1px solid #e8dcc8;border-radius:12px;padding:16px;text-align:center}
+.product h3{color:#946019;margin:8px 0}
+footer{text-align:center;padding:25px 10px;color:#766b5b;font-size:13px}
 </style>
 </head>
-
 <body>
-<div class="container">
-
-<!-- PUBLIC BRAND PAGE -->
-<div id="publicPanel">
-
+<div class="wrap">
 <header>
  <div class="brand">ASLI BALTENA</div>
- <p class="subtitle">Authentic Ethiopian Spices</p>
- <p>Mi'eessituuwwan qulqullina qabu</p>
+ <div class="subtitle">Authentic Ethiopian Spices</div>
+ <p>Mi'eessituuwwan Itoophiyaa qulqullina qaban</p>
 </header>
-
-<div class="card center">
- <h2>WELCOME TO ASLI BALTENA</h2>
- <p>Thank you for choosing our products.</p>
- <p>ASLI BALTENA brings you authentic Ethiopian spices and seasonings.</p>
- <p>Oomisha mi'eessituu qulqullina qabu isinitti dhiheessina.</p>
- <p>Thank you for trusting our brand!</p>
-</div>
-
-<div class="card">
- <h2>Our Products</h2>
- <p>• Berbere</p>
- <p>• Shiro</p>
- <p>• Mitmita</p>
- <p>• Other Ethiopian spices and seasonings</p>
-</div>
-
-<div class="card">
- <h2>Contact ASLI BALTENA</h2>
- <p>For questions, orders and customer support:</p>
-
- <a class="contact"
- href="https://wa.me/251927002527" target="_blank">
- WhatsApp: +251 927 002 527
- </a>
-
- <a class="contact"
- href="https://wa.me/251716639827" target="_blank">
- WhatsApp: +251 716 639 827
- </a>
-</div>
-
-<div class="center">
- <button class="secondary" onclick="showLogin()">
- Admin Login
- </button>
- <small>ASLI BALTENA Product Information</small>
-</div>
-</div>
-
-<!-- ADMIN LOGIN -->
-<section class="card hidden" id="loginPanel">
- <h2>Admin Login</h2>
-
- <label>Email</label>
- <input id="loginEmail" type="email"
- value="muzayankadir74@gmail.com">
-
- <label>Password</label>
- <input id="loginPassword" type="password"
- placeholder="Enter admin password">
-
- <button onclick="login()">Login</button>
- <button class="secondary" onclick="showPublic()">Back</button>
- <div id="loginMessage"></div>
+<section class="card">
+ <h2>Welcome to ASLI BALTENA</h2>
+ <p>Thank you for choosing our products. We bring you authentic Ethiopian spices and seasonings, prepared to bring rich traditional flavor to your kitchen.</p>
+ <p>Oomisha mi'eessituu Itoophiyaa qulqullina qabu maatii keessaniif dhiheessina. ASLI BALTENA amanamummaa fi mi'aawina aadaa Itoophiyaa waliin.</p>
 </section>
-
-<!-- ADMIN DASHBOARD -->
-<div id="dashboard" class="hidden">
-
- <section class="card">
-  <h2>ASLI BALTENA Admin</h2>
-  <p id="adminEmail"></p>
-  <button class="secondary" onclick="logout()">Logout</button>
- </section>
-
- <section class="card center">
-  <h2>Universal Brand QR Code</h2>
-  <p>One QR code for all ASLI BALTENA products.</p>
-
-  <button onclick="generateQR()">Generate Universal QR</button>
-
-  <div id="qrcode"></div>
-  <div id="qrLink" class="message success"></div>
-
-  <button onclick="downloadQR()">Download QR Image</button>
-  <button class="secondary" onclick="copyQR()">Copy QR Link</button>
- </section>
-
+<section class="card">
+ <h2>Our Products | Oomisha Keenya</h2>
+ <div class="products">
+  <div class="product"><h3>Berbere</h3><p>Traditional Ethiopian spice blend</p></div>
+  <div class="product"><h3>Shiro</h3><p>Classic Ethiopian shiro powder</p></div>
+  <div class="product"><h3>Mitmita</h3><p>Hot and flavorful Ethiopian seasoning</p></div>
+  <div class="product"><h3>More Spices</h3><p>Other Ethiopian spices and seasonings</p></div>
+ </div>
+</section>
+<section class="card">
+ <h2>Product Authenticity</h2>
+ <p>This QR code connects you to the official ASLI BALTENA brand page. Thank you for supporting authentic products and our brand.</p>
+ <p>QR code kana scan gochuun fuula odeeffannoo ASLI BALTENA isa sirrii ta'e isinitti fida.</p>
+</section>
+<footer>ASLI BALTENA · Authentic Ethiopian Spices</footer>
 </div>
-</div>
-
-<script>
-const SUPABASE_URL =
- "https://cfmgujkiqczqjyiqbtqy.supabase.co";
-
-const SUPABASE_KEY =
- "sb_publishable_GxnrAoilOeAHve__aMQJbQ_Z1q9KDV3";
-
-const db = window.supabase.createClient(
- SUPABASE_URL,SUPABASE_KEY
-);
-
-let universalLink = "";
-
-function showLogin(){
- document.getElementById("publicPanel").classList.add("hidden");
- document.getElementById("loginPanel").classList.remove("hidden");
-}
-
-function showPublic(){
- document.getElementById("loginPanel").classList.add("hidden");
- document.getElementById("publicPanel").classList.remove("hidden");
-}
-
-async function login(){
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- const box=document.getElementById("loginMessage");
-
- box.textContent="Logging in...";
-
- const {data,error}=await db.auth.signInWithPassword({
-  email,password
- });
-
- if(error){
-  box.className="message error";
-  box.textContent=error.message;
-  return;
- }
-
- await showDashboard(data.user);
-}
-
-async function showDashboard(user){
- const {data,error}=await db.rpc("is_qr_admin");
-
- if(error || data!==true){
-  await db.auth.signOut();
-  const box=document.getElementById("loginMessage");
-  box.className="message error";
-  box.textContent="Admin permission required.";
-  return;
- }
-
- document.getElementById("publicPanel").classList.add("hidden");
- document.getElementById("loginPanel").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("adminEmail").textContent=user.email;
-}
-
-async function logout(){
- await db.auth.signOut();
- location.reload();
-}
-
-function generateQR(){
- if(!window.QRCode){
-  alert("QR library not loaded. Check internet.");
-  return;
- }
-
- universalLink =
-  location.origin + location.pathname;
-
- const box=document.getElementById("qrcode");
- box.innerHTML="";
-
- new QRCode(box,{
-  text:universalLink,
-  width:260,
-  height:260,
-  correctLevel:QRCode.CorrectLevel.H
- });
-
- document.getElementById("qrLink").textContent=universalLink;
-}
-
-function downloadQR(){
- const box=document.getElementById("qrcode");
- const canvas=box.querySelector("canvas");
- const img=box.querySelector("img");
-
- let imageURL="";
-
- if(canvas){
-  imageURL=canvas.toDataURL("image/png");
- }else if(img){
-  imageURL=img.src;
- }
-
- if(!imageURL){
-  alert("Generate the QR code first.");
-  return;
- }
-
- const link=document.createElement("a");
- link.href=imageURL;
- link.download="ASLI-BALTENA-UNIVERSAL-QR.png";
- link.click();
-}
-
-async function copyQR(){
- if(!universalLink){
-  alert("Generate the QR code first.");
-  return;
- }
-
- try{
-  await navigator.clipboard.writeText(universalLink);
-  alert("QR link copied.");
- }catch(e){
-  prompt("Copy this link:",universalLink);
- }
-}
-
-async function initialize(){
- const {data}=await db.auth.getSession();
-
- if(data.session){
-  await showDashboard(data.session.user);
- }
-}
-
-initialize();
-</script>
 </body>
 </html>
