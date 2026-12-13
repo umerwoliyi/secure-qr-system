@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#713015">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Asli Baltina Business App</title>
+  <link id="app-manifest" rel="manifest">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f8ecd5; color: #32190d; padding-bottom: 40px; }
+    header { background: linear-gradient(130deg, #4d1d0c, #a66b24); padding: 18px 12px; text-align: center; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    #install-banner { background: #2c6e49; color: white; padding: 10px 14px; display: none; justify-content: space-between; align-items: center; font-size: 14px; }
+    #install-banner button { background: white; color: #2c6e49; padding: 6px 12px; font-size: 13px; border-radius: 6px; }
+    nav { display: flex; overflow-x: auto; gap: 6px; padding: 10px; background: #fff1d2; position: sticky; top: 0; border-bottom: 1px solid #e5c58e; z-index: 10; }
+    button { border: 0; border-radius: 8px; padding: 11px 14px; background: #713015; color: white; font-weight: bold; cursor: pointer; font-size: 14px; }
+    nav button { white-space: nowrap; background: #e5c58e; color: #4b210e; flex: 1; }
+    nav button.active { background: #713015; color: white; }
+    main { max-width: 850px; margin: auto; padding: 12px; }
+    .panel { background: white; border: 1px solid #e5c58a; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    h2 { color: #713015; margin-top: 0; font-size: 18px; border-bottom: 1px solid #f0dfc0; padding-bottom: 8px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: #fff5df; padding: 12px; border-radius: 10px; border: 1px solid #ecd5a7; }
+    .stat small { display: block; color: #6e4730; font-size: 12px; margin-bottom: 4px; }
+    .stat strong { font-size: 19px; color: #713015; }
+    label { display: block; font-weight: bold; font-size: 13px; margin: 10px 0 4px; color: #4b210e; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #d6b782; border-radius: 8px; font-size: 15px; background: #fffdf9; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action { width: 100%; margin-top: 14px; font-size: 15px; padding: 12px; }
+    .btn-danger { background: #b82929; padding: 6px 10px; font-size: 12px; }
+    .btn-print { background: #2c6e49; padding: 6px 10px; font-size: 12px; }
+    .hide { display: none; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    td, th { padding: 9px 7px; border-bottom: 1px solid #eee; text-align: left; }
+    th { background: #fff8eb; color: #713015; }
+    .receipt-box { border: 1px dashed #713015; padding: 15px; background: #fffdf8; margin-top: 10px; border-radius: 8px; }
+    @media(min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-area, #receipt-area * { visibility: visible; }
+      #receipt-area { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="install-banner">
+  <span>📲 Appii kana bilbila irratti buufadhu (Install)</span>
+  <button id="install-btn">Download / Install</button>
+</div>
+
+<header>
+  <h1>🌶️ Asli Baltina</h1>
+  <p>Siistama Bulchiinsa Daldalaa</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('dash', this)">Gabaasa</button>
+  <button onclick="showTab('sales', this)">Gurgurtaa</button>
+  <button onclick="showTab('stock', this)">Kuusaa</button>
+  <button onclick="showTab('exp', this)">Baasii</button>
+</nav>
+
+<main>
+  <section id="dash" class="tab">
+    <div class="panel">
+      <h2>Cuunfaa Daldalaa</h2>
+      <div class="stats">
+        <div class="stat"><small>Gurgurtaa Waliigalaa</small><strong id="stat-sales">0 ETB</strong></div>
+        <div class="stat"><small>Baasii Waliigalaa</small><strong id="stat-exp">0 ETB</strong></div>
+        <div class="stat"><small>Bu'aa Qulqulluu</small><strong id="stat-profit">0 ETB</strong></div>
+        <div class="stat"><small>Oomishaalee Kuusaa</small><strong id="stat-items">0</strong></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Gurgurtaa Dhihoo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Guyyaa</th><th>Maamila</th><th>Oomisha</th><th>Baay'ina</th><th>Ida'ama</th><th>Nagahee</th></tr></thead>
+          <tbody id="recent-sales-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="receipt-panel" class="panel hide">
+      <h2>Nagahee Gurgurtaa</h2>
+      <div id="receipt-area" class="receipt-box"></div>
+      <button class="action" onclick="window.print()">🖨️ Nagahee Maxxansi</button>
+    </div>
+  </section>
+
+  <section id="sales" class="tab hide">
+    <div class="panel">
+      <h2>Gurgurtaa Haaraa Galmeessi</h2>
+      <label>Maqaa Maamilaa</label>
+      <input type="text" id="sale-customer" placeholder="Fkn: Caaltuu Tolasaa">
+      <label>Oomisha Filadhu</label>
+      <select id="sale-product" onchange="updateSalePrice()"></select>
+      <div class="row">
+        <div>
+          <label>Baay'ina (Kg / Lakkoofsa)</label>
+          <input type="number" id="sale-qty" value="1" min="0.1" step="0.1" oninput="updateSaleTotal()">
+        </div>
+        <div>
+          <label>Gatii Tokkoo (ETB)</label>
+          <input type="number" id="sale-price" oninput="updateSaleTotal()">
+        </div>
+      </div>
+      <label>Ida'ama Waliigalaa (ETB)</label>
+      <input type="number" id="sale-total" readonly style="background:#f3e6cc; font-weight:bold;">
+      <button class="action" onclick="addSale()">✅ Gurgurtaa Galmeessi</button>
+    </div>
+  </section>
+
+  <section id="stock" class="tab hide">
+    <div class="panel">
+      <h2>Oomisha Kuusaatti Dabali</h2>
+      <label>Maqaa Oomishaa</label>
+      <input type="text" id="prod-name" placeholder="Fkn: Berbere, Shiro, Mitmita">
+      <div class="row">
+        <div>
+          <label>Baay'ina Kuusaa</label>
+          <input type="number" id="prod-qty" placeholder="0" min="0" step="0.1">
+        </div>
+        <div>
+          <label>Gatii Gurgurtaa (ETB)</label>
+          <input type="number" id="prod-price" placeholder="0" min="0">
+        </div>
+      </div>
+      <button class="action" onclick="addProduct()">➕ Kuusaatti Dabali</button>
+    </div>
+
+    <div class="panel">
+      <h2>Oomishaalee Kuusaa Keessa Jiran</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Oomisha</th><th>Kuusaa Hafe</th><th>Gatii (ETB)</th><th>Gocha</th></tr></thead>
+          <tbody id="stock-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="exp" class="tab hide">
+    <div class="panel">
+      <h2>Baasii Daldalaa Galmeessi</h2>
+      <label>Gosa Baasii</label>
+      <input type="text" id="exp-desc" placeholder="Fkn: Kiraa mana, Mi'a dheedhii">
+      <label>Hanga Maallaqaa (ETB)</label>
+      <input type="number" id="exp-amount" placeholder="0" min="0">
+      <button class="action" onclick="addExpense()">💸 Baasii Galmeessi</button>
+    </div>
+
+    <div class="panel">
+      <h2>Tarree Baasiiwwanii</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Guyyaa</th><th>Gosa Baasii</th><th>Maallaqa</th><th>Gocha</th></tr></thead>
+          <tbody id="exp-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // 1. PWA Manifest & Install Setup
+  const manifestData = {
+    name: "Asli Baltina Business App",
+    short_name: "Asli Baltina",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#f8ecd5",
+    theme_color: "#713015",
+    icons: [{
+      src: "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23713015'/><text x='50%' y='62%' font-size='55' text-anchor='middle' fill='white'>🌶️</text></svg>",
+      sizes: "192x192",
+      type: "image/svg+xml"
+    }]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+  document.getElementById('app-manifest').setAttribute('href', URL.createObjectURL(manifestBlob));
+
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('install-banner').style.display = 'flex';
+  });
+
+  document.getElementById('install-btn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('install-banner').style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  });
+
+  // 2. App Logic
+  let products = JSON.parse(localStorage.getItem('asli_products')) || [
+    { id: 1, name: 'Berbere (Barbaree)', qty: 50, price: 450 },
+    { id: 2, name: 'Shiro (Shiroo)', qty: 40, price: 220 },
+    { id: 3, name: 'Mitmita (Mixmixaa)', qty: 20, price: 600 }
+  ];
+  let sales = JSON.parse(localStorage.getItem('asli_sales')) || [];
+  let expenses = JSON.parse(localStorage.getItem('asli_expenses')) || [];
+
+  function saveData() {
+    localStorage.setItem('asli_products', JSON.stringify(products));
+    localStorage.setItem('asli_sales', JSON.stringify(sales));
+    localStorage.setItem('asli_expenses', JSON.stringify(expenses));
+    renderAll();
+  }
+
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.add('hide'));
+    document.getElementById(tabId).classList.remove('hide');
